@@ -1,4 +1,4 @@
-cmake_minimum_required ( VERSION 3.0 )
+cmake_minimum_required ( VERSION 3.12 )
 project (run_pe)
 
 set(CMAKE_CXX_FLAGS_RELEASE "${CMAKE_CXX_FLAGS_RELEASE} /MT")
@@ -11,10 +11,12 @@ include_directories ( ${PECONV_DIR}/include )
 set (srcs
 	main.cpp
 	run_pe.cpp
+	patch_ntdll.cpp
 )
 
 set (hdrs
 	run_pe.h
+	patch_ntdll.h
 )
 
 add_executable ( ${PROJECT_NAME} ${hdrs} ${srcs} )
